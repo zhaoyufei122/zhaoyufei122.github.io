@@ -49,11 +49,11 @@ export default function AcademicLayout({ children }: {
           </Link>
           <div className="academic-profile-info">
             <h2>{personalInfo.name}</h2>
-            <p className="academic-profile-degree">{personalInfo.education[0].degree}</p>
-            <p>{personalInfo.education[0].institution}</p>
+            <p className="academic-profile-degree">{personalInfo.currentPosition.title}</p>
+            <p>{personalInfo.currentPosition.organization}</p>
             <p className="academic-profile-topics">Robotics, control &amp; intelligent systems</p>
             <ul className="academic-profile-links">
-              <li><MapPin size={15} aria-hidden="true" /><span>{personalInfo.education[0].location}</span></li>
+              <li><MapPin size={15} aria-hidden="true" /><span>{personalInfo.currentPosition.location}</span></li>
               <li><a href={`mailto:${personalInfo.emails.academic}`}><Mail size={15} aria-hidden="true" />Email</a></li>
               <li><a href={personalInfo.socials.github} target="_blank" rel="noreferrer"><Github size={15} aria-hidden="true" />GitHub</a></li>
               <li><a href={personalInfo.socials.googleScholar} target="_blank" rel="noreferrer"><GraduationCap size={16} aria-hidden="true" />Google Scholar</a></li>

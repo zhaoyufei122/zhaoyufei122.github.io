@@ -15,10 +15,15 @@ export interface Project {
 
 export const personalInfo = {
   name: "ZHAO Yufei",
-  role: "Robotics Engineer & MSc Student",
+  role: "Robotics Research Intern",
+  currentPosition: {
+    title: "Research Intern",
+    organization: "Eastern Institute of Technology, Ningbo",
+    location: "Ningbo, China",
+  },
   emails: {
     personal: "xjtuzhaozhao@gmail.com",
-    academic: "hi25078@bristol.ac.uk"
+    academic: "hi25078@alumni.bristol.ac.uk"
   },
   socials: {
     github: "https://github.com/zhaoyufei122",
@@ -28,7 +33,7 @@ export const personalInfo = {
 
   tagline: "Bridging the gap between intelligent algorithms and robust physical systems.",
   about:
-    "MSc Robotics student at the University of Bristol with a strong foundation in Engineering Mechanics from Xi'an Jiaotong University (Qian Xuesen Experimental Class). Experienced in embedded control systems, multi-sensor fusion, and AI algorithms. Former Control Group Lead for the XJTU RoboMaster Team, with a proven track record of developing high-precision robotic platforms and leading technical teams.",
+    "Research intern at the Eastern Institute of Technology, Ningbo, working on vision-language-action (VLA) models for precision manipulation. MSc Robotics with Distinction from the University of Bristol (2026) and BEng in Engineering Mechanics from Xi'an Jiaotong University (Qian Xuesen Experimental Class). Experienced in embedded control systems, multi-sensor fusion, and AI algorithms. Former Control Group Lead for the XJTU RoboMaster Team, with a proven track record of developing high-precision robotic platforms and leading technical teams.",
   education: [
     {
       institution: "University of Bristol",
@@ -36,6 +41,7 @@ export const personalInfo = {
       degree: "MSc Robotics",
       period: "09/2025 - 09/2026",
       details: [
+        "Awarded with Distinction (highest classification), 18 November 2026",
         "Core Modules: Advanced Control & Dynamics, Robotic Fundamentals, Artificial Intelligence for Robotics",
       ],
     },
@@ -43,7 +49,7 @@ export const personalInfo = {
       institution: "Xi'an Jiaotong University (XJTU)",
       location: "Xi'an, China",
       degree: "Bachelor of Engineering in Engineering Mechanics",
-      period: "09/2020 - 07/2024",
+      period: "09/2020 - 06/2024",
       details: [
         "Qian Xuesen Experimental Class",
         "Core Modules: Elasticity Theory, Theoretical Mechanics, Analytical Mechanics, Fluid Mechanics",
@@ -208,7 +214,7 @@ export const personalInfo = {
     {
       title: "Robust Target Following with Pololu 3pi+",
       featured: true,
-      context: "MSc coursework | Robot System and Science | Team project",
+      context: "MSc coursework | Robotics Science & Systems | Team project",
       description: "Investigated target-following reliability on a low-cost Pololu 3pi+ robot with range-dependent infrared sensing. Combined sensor calibration, wheel-odometry propagation and innovation gating to maintain smoother tracking during partial signal loss and unreliable surface returns. Team coursework with Fan Zhang and Zeyu Li; the demonstration shows the physical robot experiment.",
       category: "MSc Coursework",
       techStack: ["Pololu 3pi+", "IR Sensing", "Wheel Odometry", "Kinematic Prediction", "Sensor Fusion"],

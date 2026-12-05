@@ -201,7 +201,7 @@ export function AcademicContact() {
         <div><dt>GitHub</dt><dd><a href={personalInfo.socials.github} target="_blank" rel="noreferrer"><Github size={16} aria-hidden="true" />{personalInfo.socials.githubUsername}</a></dd></div>
         <div><dt>Google Scholar</dt><dd><a href={personalInfo.socials.googleScholar} target="_blank" rel="noreferrer"><GraduationCap size={16} aria-hidden="true" />{personalInfo.name}</a></dd></div>
       </dl>
-      <p>{personalInfo.education[0].institution}<br />{personalInfo.education[0].location}</p>
+      <p>{personalInfo.currentPosition.organization}<br />{personalInfo.currentPosition.location}</p>
     </section>
   );
 }
