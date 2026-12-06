@@ -5,6 +5,8 @@ export interface Project {
   techStack: string[];
   context?: string;
   featured?: boolean;
+  // Homepage order of featured projects (ascending); unset counts as 0 and keeps array order.
+  featuredOrder?: number;
   githubUrl?: string;
   demoUrl?: string;
   imageUrl?: string;
@@ -203,7 +205,6 @@ export const personalInfo = {
     },
     {
       title: "Two-Link Manipulator: Robust and Underactuated Control",
-      featured: true,
       context: "MSc coursework | Advanced Control and Dynamics",
       description: "Derived the two-link manipulator dynamics and implemented Computed Torque Control (CTC) and Sliding Mode Control (SMC) in Simulink. Compared tracking under external disturbances, a 50 Nm torque limit and estimated joint velocity. In the reported simulations, SMC reduced steady-state RMS tracking error by approximately 6-34 times at matched gains, with increased control effort. Extended the study to local LQR stabilization of Pendubot and Acrobot models.",
       category: "MSc Coursework",
@@ -214,12 +215,12 @@ export const personalInfo = {
     {
       title: "Robust Target Following with Pololu 3pi+",
       featured: true,
+      featuredOrder: 1,
       context: "MSc coursework | Robotics Science & Systems | Team project",
-      description: "Investigated target-following reliability on a low-cost Pololu 3pi+ robot with range-dependent infrared sensing. Combined sensor calibration, wheel-odometry propagation and innovation gating to maintain smoother tracking during partial signal loss and unreliable surface returns. Team coursework with Fan Zhang and Zeyu Li; the demonstration shows the physical robot experiment.",
+      description: "Investigated target-following reliability on a low-cost Pololu 3pi+ robot with range-dependent infrared sensing. Combined sensor calibration, wheel-odometry propagation and innovation gating to maintain smoother tracking during partial signal loss and unreliable surface returns. Team coursework with Fan Zhang and Zeyu Li.",
       category: "MSc Coursework",
       techStack: ["Pololu 3pi+", "IR Sensing", "Wheel Odometry", "Kinematic Prediction", "Sensor Fusion"],
-      imageUrl: "/projects/msc-pololu-poster.jpg",
-      videoUrl: "/projects/msc-pololu-demo.mp4"
+      imageUrl: "/projects/msc-pololu-following-occlusion.jpg"
     },
     {
       title: "RoboMaster Gimbal Control and Visual Tracking",
@@ -242,6 +243,22 @@ export const personalInfo = {
       videoUrl: "/projects/rm-balance-demo.mp4"
     },
     {
+      title: "Principal: Directing a Team of AI Coding Agents",
+      featured: true,
+      context: "Open-source desktop app | Independently initiated, AI-assisted development",
+      description: "A Linux desktop app that turns the AI command-line tools already logged in on a machine (Claude Code, Codex, Gemini, Kimi, DeepSeek) into a team with roles. A secretary agent takes requests from the app, Feishu or Telegram. Each project folder becomes a lab where a PI agent plans, assigns and accepts work, and reviewers running another vendor's model check plans, code and results from a read-only sandbox, sending problems straight back to be fixed. Every step is visible, each turn lists the files it actually changed with one-click undo, risky commands such as sudo, git push or robot-arm control wait for approval on the app or phone, and long training runs continue in the background. Built to stop hand-carrying one model's answer to another; I use it daily to run my own robotics experiments. Version 0.7.0 alpha: Linux only, Chinese interface.",
+      category: "Software & AI Tools",
+      techStack: ["Python", "Electron", "React", "Claude Code", "Codex CLI", "Feishu and Telegram Bots", "bubblewrap Sandbox"],
+      githubUrl: "https://github.com/zhaoyufei122/Principal",
+      // Add back once GitHub Pages is enabled for the Principal repo:
+      // demoUrl: "https://zhaoyufei.cn/Principal/docs/demo/",
+      imageUrl: "/projects/principal-demo-poster.jpg",
+      videoUrl: "/projects/principal-demo.mp4",
+      relatedLinks: [
+        { label: "English overview", url: "https://github.com/zhaoyufei122/Principal#english" }
+      ]
+    },
+    {
       title: "Orbital Pursuit",
       description: "A web-based mini-game featuring orbital mechanics and pursuit-evasion gameplay. Playable directly in the browser.",
       category: "Web Games & Others",
@@ -259,6 +276,12 @@ export const personalInfo = {
     }
   ] as Project[]
 };
+
+export function featuredProjects(): Project[] {
+  return personalInfo.githubProjects
+    .filter((project) => project.featured)
+    .sort((a, b) => (a.featuredOrder ?? 0) - (b.featuredOrder ?? 0));
+}
 
 export const posts = [
   {

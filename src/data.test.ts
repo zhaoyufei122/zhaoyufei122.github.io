@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, statSync } from 'node:fs';
 import test from 'node:test';
-import { personalInfo, posts } from './data';
+import { featuredProjects, personalInfo, posts } from './data';
 
 test('A1 and Piper projects publish verified repositories and selected demonstrations', () => {
   const a1 = personalInfo.githubProjects.find((project) => project.githubUrl === 'https://github.com/zhaoyufei122/galaxea-a1-tools');
@@ -52,8 +52,12 @@ test('RoboMaster projects replace generic entries with real demonstrations', () 
 test('homepage selection is curated independently of video availability', () => {
   const selected = personalInfo.githubProjects.filter((p) => p.featured);
   assert.equal(selected.length, 4);
-  assert.ok(selected.some((p) => !p.videoUrl));
   assert.ok(selected.some((p) => p.title.startsWith('SAW-Buddy')));
+  assert.ok(selected.some((p) => p.title.startsWith('Principal')));
+  assert.ok(!selected.some((p) => p.title.startsWith('Two-Link')));
+  assert.deepEqual(featuredProjects().map((p) => p.title.split(/[: ]/)[0]), ['SAW-Buddy', 'RoboMaster', 'Principal', 'Robust']);
+  const pololu = personalInfo.githubProjects.find((p) => p.title.includes('Pololu'));
+  assert.ok(!pololu?.videoUrl, 'the part-1 RSS video must not be shown as the target-following demo');
   assert.ok(personalInfo.githubProjects.some((p) => p.videoUrl && !p.featured));
 });
 

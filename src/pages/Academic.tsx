@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ExternalLink, Github, GraduationCap, Mail, Play } from 'lucide-react';
-import { personalInfo, posts } from '../data';
+import { featuredProjects, personalInfo, posts } from '../data';
 
 type Project = typeof personalInfo.githubProjects[number];
 
@@ -70,7 +70,7 @@ function ProjectEntry({ project, preview = false }: { project: Project; preview?
 }
 
 export function AcademicHome() {
-  const featured = personalInfo.githubProjects.filter((project) => project.featured);
+  const featured = featuredProjects();
   return (
     <>
       <section className="academic-section academic-intro">
